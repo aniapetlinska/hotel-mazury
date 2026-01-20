@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazurska Przystań - Twój Hotel nad Jeziorem</title>
+    <style>
+        /* RESET I PODSTAWY */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+        }
+
+        /* NAWIGACJA */
+        nav {
+            background: rgba(0, 64, 80, 0.9);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4db8ff;
+        }
+
+        /* SEKCJA POWITALNA (HERO) */
+        header#hero {
+            /* Tutaj wstawiamy link do Twojego tła */
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(tło.jpg.webp);
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 60px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            background: #e67e22;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #d35400;
+        }
+
+        /* SEKCJE OGÓLNE */
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #004050;
+            font-size: 2.2rem;
+        }
+
+        .content-box {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ATRAKCJE GRID */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .feature-item {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 10px;
+            color: #006080;
+        }
+
+        /* CENNIK TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #004050;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+/* --- GŁÓWNA SEKCJA GALERII --- */
+#galeria {
+    padding: 60px 20px;
+    background-color: #f9f9f9; /* Jasne tło sekcji */
+    text-align: center; /* CENTRUJE WSZYSTKIE TEKSTY */
+    margin-bottom: 0; /* Koniec strony (przed stopką) */
+}
+
+#galeria h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.galeria-intro {
+    margin-bottom: 50px;
+    color: #666;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- KATEGORIE I TYTUŁY --- */
+.kategoria-galerii {
+    margin-bottom: 70px;
+}
+
+.kategoria-galerii h3 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: inline-block;
+    border-bottom: 2px solid #ddd; /* Linia pod nazwą kategorii */
+    padding-bottom: 10px;
+}
+
+/* --- SIATKA ZDJĘĆ (GRID) --- */
+.galeria-grid {
+    display: grid;
+    /* Ustawia zdjęcia: min 300px, max 350px. */
+    /* Dzięki temu nie rozciągną się na cały ekran, gdy są tylko dwa */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 350px));
+    justify-content: center; /* CENTRUJE CAŁĄ SIATKĘ NA EKRANIE */
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- POJEDYNCZY KAFELEK --- */
+.foto-item {
+    background: #fff;
+    padding: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.foto-item:hover {
+    transform: translateY(-5px); /* Lekkie uniesienie przy najechaniu */
+}
+
+.foto-item img {
+    width: 100%;
+    height: 240px; /* Stała wysokość */
+    object-fit: cover; /* Ładne wypełnienie bez zniekształceń */
+    border-radius: 4px;
+    cursor: zoom-in; /* Kursor lupy */
+    display: block;
+}
+
+.podpis {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #555;
+    font-style: italic;
+}
+
+/* --- LIGHTBOX (MODAL - POWIĘKSZENIE) --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 10000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.92); /* Bardzo ciemne tło */
+    backdrop-filter: blur(5px); /* Rozmycie tła strony */
+}
+
+.modal-content {
+    margin: 5% auto;
+    display: block;
+    width: auto;
+    max-width: 90%;
+    max-height: 80vh;
+    border: 5px solid #fff;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    animation-name: zoom;
+    animation-duration: 0.4s;
+}
+
+@keyframes zoom {
+    from {transform:scale(0.8); opacity: 0} 
+    to {transform:scale(1); opacity: 1}
+}
+
+#caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #f1f1f1;
+    padding: 15px 0;
+    font-size: 1.2rem;
+}
+
+.zamknij {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #fff;
+    font-size: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.zamknij:hover {
+    color: #bbb;
+}
+
+/* Responsywność dla małych ekranów */
+@media only screen and (max-width: 700px){
+    .modal-content {
+        width: 100%;
+        margin-top: 30%;
+    }
+    .zamknij {
+        top: 10px;
+        right: 20px;
+        font-size: 40px;
+    }
+}
+        /* FORMULARZ REZERWACJI */
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* STOPKA */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        /* RESPANSYWNOŚĆ */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .booking-form { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Uproszczenie dla mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Mazurska Przystań</a>
+            <ul class="nav-links">
+                <li><a href="#o-nas">O nas</a></li>
+                <li><a href="#atrakcje">Atrakcje</a></li>
+                <li><a href="#cennik">Cennik</a></li>
+                <li><a href="#rezerwacja">Rezerwacja</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero">
+        <h1>Wypoczynek w sercu Mazur</h1>
+        <p>Cisza, jezioro i natura na wyciągnięcie ręki.</p>
+        <a href="#rezerwacja" class="btn">Zarezerwuj pobyt</a>
+    </header>
+
+    <section id="o-nas">
+        <div class="content-box">
+            <h2>O naszym hotelu</h2>
+            <p style="text-align: center;">
+                "Mazurska Przystań" to kameralny obiekt położony bezpośrednio nad brzegiem jeziora Śniardwy. 
+                Z dala od miejskiego zgiełku, oferujemy oazę spokoju dla rodzin, par i osób szukających kontaktu z naturą.
+                Nasze wnętrza łączą nowoczesny komfort z regionalnym, mazurskim stylem.
+                <br><br>
+                Budzisz się przy śpiewie ptaków, jesz śniadanie z widokiem na taflę wody, a wieczory spędzasz przy ognisku.
+            </p>
+        </div>
+    </section>
+
+    <section id="atrakcje" style="background-color: #eef2f5;">
+        <div class="content-box" style="background: transparent; box-shadow: none;">
+            <h2>Atrakcje i Wyposażenie</h2>
+            <div class="features-grid">
+                <div class="feature-item" style="background: white;">
+                    <h3>🌊 Prywatna plaża</h3>
+                    <p>Bezpośredni dostęp do jeziora z własnym pomostem i leżakami.</p>
+                </div>
+                <div class="feature-item" style="background: white;">
+                    <h3>🛶 Sprzęt wodny</h3>
+                    <p>W cenie pobytu: kajaki, rowerki wodne oraz łódka wiosłowa.</p>
+                </div>
+                <div class="feature-item" style="background: white;">
+                    <h3>🔥 Strefa Ogniska</h3>
+                    <p>Dedykowane miejsce na grilla i wieczorne ogniska pod gwiazdami.</p>
+                </div>
+                <div class="feature-item" style="background: white;">
+                    <h3>🚲 Rowery</h3>
+                    <p>Wypożyczalnia rowerów i mapa lokalnych ścieżek.</p>
+                </div>
+                <div class="feature-item" style="background: white;">
+                    <h3>📶 WiFi i TV</h3>
+                    <p>Szybki internet w całym obiekcie oraz TV w każdym pokoju.</p>
+                </div>
+                <div class="feature-item" style="background: white;">
+                    <h3>🅿️ Parking</h3>
+                    <p>Monitorowany, bezpłatny parking dla gości hotelowych.</p>
+                </div>
+            <div class="feature-item" style="background: white;">
+                    <h3>🍹 Bar plażowy</h3>
+                    <p>Relaksująca sauna fińska oraz balia z gorącą wodą na świeżym powietrzu.</p>
+                </div>
+                <div class="feature-item" style="background: white;">
+                    <h3>🎣 Wędkarstwo</h3>
+                    <p>Dedykowane stanowiska dla wędkarzy. Możliwość zakupu pozwolenia na miejscu i wypożyczenia sprzętu.</p>
+                </div>
+                <div class="feature-item" style="background: white;">
+                    <h3>🧸 Plac Zabaw</h3>
+                    <p>Bezpieczna, ogrodzona strefa zabaw dla najmłodszych gości.</p>
+                </div>
+        </div>
+    </section>
+
+    <section id="cennik">
+        <div class="content-box">
+            <h2>Cennik 2026</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Ceny za dobę ze śniadaniem.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rodzaj Pokoju</th>
+                        <th>Sezon Niski (X-IV)</th>
+                        <th>Sezon Wysoki (V-IX)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pokój 1-osobowy</td>
+                        <td>180 PLN</td>
+                        <td>250 PLN</td>
+                    </tr>
+                    <tr>
+                        <td>Pokój 2-osobowy</td>
+                        <td>250 PLN</td>
+                        <td>350 PLN</td>
+                    </tr>
+                    <tr>
+                        <td>Apartament Rodzinny (4 os.)</td>
+                        <td>400 PLN</td>
+                        <td>600 PLN</td>
+                    </tr>
+                    <tr>
+                    </section>
+
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+<section id="galeria">
+    
+ <section id="galeria">
+    <h2>Galeria</h2>
+    <p class="galeria-intro">Poznaj nasz obiekt i wybierz idealny pokój dla siebie.</p>
+
+    <div class="kategoria-galerii">
+        <h3>Hotel i Atrakcje</h3>
+        <div class="galeria-grid">
+            <div class="foto-item">
+                <img src="hotel.jpg" alt="Widok na hotel z zewnątrz">
+                <p class="podpis">Hotel z zewnątrz</p>
+            </div>
+            <div class="foto-item">
+                <img src="pz.jpg" alt="Ogród i plac zabaw">
+                <p class="podpis">Plac zabaw dla dzieci</p>
+            </div>
+            <div class="foto-item">
+                <img src="r.jpg" alt="Parking hotelowy">
+                <p class="podpis">Restauracja</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="kategoria-galerii">
+        <h3>Pokój 1-osobowy</h3>
+        <div class="galeria-grid">
+            <div class="foto-item">
+                <img src="1oso.jpg" alt="Wygodne łóżko pojedyncze">
+            </div>
+            <div class="foto-item">
+                <img src="1osla.jpg" alt="Łazienka z prysznicem">
+            </div>
+        </div>
+    </div>
+
+    <div class="kategoria-galerii">
+        <h3>Pokój 2-osobowy</h3>
+        <div class="galeria-grid">
+            <div class="foto-item">
+                <img src="2os.jpg" alt="Przestronny pokój dwuosobowy">
+            </div>
+            <div class="foto-item">
+                <img src="2ostelibiurko.jpg" alt="TV i biurko">
+            </div>
+            <div class="foto-item">
+                <img src="2osbalkon.jpg" alt="Wyjście na balkon">
+            </div>
+        </div>
+    </div>
+
+    <div class="kategoria-galerii">
+        <h3>Apartament</h3>
+        <div class="galeria-grid">
+            <div class="foto-item">
+                <img src="apartament.jpg" alt="Salon wypoczynkowy">
+            </div>
+            <div class="foto-item">
+                <img src="apartlozko.jpg" alt="Sypialnia w apartamencie">
+            </div>
+             <div class="foto-item">
+                <img src="2oslaz.jpg" alt="Duża łazienka">
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="modal-galerii" class="modal">
+  <span class="zamknij">&times;</span>
+  <img class="modal-content" id="img01">
+  <div id="caption"></div>
+</div>
+
+<script>
+    // Pobranie elementów modala
+    var modal = document.getElementById("modal-galerii");
+    var modalImg = document.getElementById("img01");
+    var captionText = document.getElementById("caption");
+    var span = document.getElementsByClassName("zamknij")[0];
+
+    // Pobranie wszystkich zdjęć z galerii
+    var images = document.querySelectorAll('.galeria-grid img');
+
+    // Dodanie akcji kliknięcia do każdego zdjęcia
+    images.forEach(function(img) {
+      img.addEventListener('click', function(){
+        modal.style.display = "block";
+        modalImg.src = this.src;
+        // Pobieranie podpisu
+        var podpisElement = this.nextElementSibling;
+        if (podpisElement && podpisElement.classList.contains('podpis')) {
+            captionText.innerHTML = podpisElement.innerHTML;
+        } else {
+            captionText.innerHTML = this.alt;
+        }
+      });
+    });
+
+    // Zamykanie krzyżykiem
+    span.onclick = function() { 
+      modal.style.display = "none";
+    }
+
+    // Zamykanie kliknięciem w tło
+    modal.onclick = function(event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+    <section id="rezerwacja" style="background-color: #004050; color: white;">
+        <div class="content-box">
+            <h2 style="color: #004050;">Rezerwacja Online</h2>
+            <form class="booking-form" id="bookingForm">
+                <div class="form-group">
+                    <label for="name">Imię i Nazwisko</label>
+                    <input type="text" id="name" required placeholder="Jan Kowalski">
+                </div>
+                <div class="form-group">
+                    <label for="email">Adres Email</label>
+                    <input type="email" id="email" required placeholder="jan@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="checkin">Data przyjazdu</label>
+                    <input type="date" id="checkin" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout">Data wyjazdu</label>
+                    <input type="date" id="checkout" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Liczba gości</label>
+                    <select id="guests">
+                        <option value="1">1 osoba</option>
+                        <option value="2">2 osoby</option>
+                        <option value="3">3 osoby</option>
+                        <option value="4+">4 lub więcej</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="room">Rodzaj pokoju</label>
+                    <select id="room">
+                        <option value="single">1-osobowy</option>
+                        <option value="double">2-osobowy</option>
+                        <option value="apartment">Apartament</option>
+                        <option value="house">Domek</option>
+                    </select>
+                </div>
+                <div class="full-width">
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Wyślij zapytanie o rezerwację</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer id="kontakt">
+        <div class="container" style="display: block;">
+            <h2 style="color: #ffffff;">Skontaktuj się z nami </h2>
+            <div class="contact-info">
+                <p><strong>Mazurska Przystań</strong></p>
+                <p>📍 Niedźwiedzi Róg 105, 12-220 Ruciane-Nida</p>
+                <p>📞 Tel: +48 123 456 789</p>
+                <p>✉️ Email: recepcja@mazurskaprzystan.pl</p>
+                <br>
+                <p><small>&copy; 2026 Mazurska Przystań. Wszelkie prawa zastrzeżone.</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Obsługa formularza rezerwacji
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Zatrzymuje przeładowanie strony
+            
+            // Pobieranie danych (do symulacji)
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('checkin').value;
+            
+            // Symulacja wysłania
+            alert(`Dziękujemy, ${name}! \nTwoje zapytanie o rezerwację od dnia ${date} zostało wysłane. \nSkontaktujemy się z Tobą telefonicznie w ciągu 24h.`);
+            
+            // Wyczyszczenie formularza
+            this.reset();
+        });
+
+        // Ustawienie minimalnej daty na "dzisiaj" w kalendarzu
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById("checkin").setAttribute('min', today);
+        document.getElementById("checkout").setAttribute('min', today);
+    </script>
+
+</body>
+</html>
